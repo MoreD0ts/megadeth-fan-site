@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея - Фан сайт Megadeth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+    <div class="header-flex">
+        <div class="logo">
+            <h1>Фан сайт Megadeth</h1>
+        </div>
+        <ul class="flex-nav">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </div>
+</nav>
+</header>
+
+    <main class="gallery-container">
+        <div class="controls-panel">
+            <div class="stats">
+                <span class="stat-item">
+                    <i class="fas fa-image"></i>
+                    Изображений: <span id="image-counter">0</span>
+                </span>
+                <span class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    Всего лайков: <span id="total-likes">0</span>
+                </span>
+            </div>
+            
+            <div class="view-controls">
+                <button id="grid-view" class="view-btn active">
+                    <i class="fas fa-th"></i> Сетка
+                </button>
+                <button id="list-view" class="view-btn">
+                    <i class="fas fa-list"></i> Список
+                </button>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <h3><i class="fas fa-filter"></i> Фильтры:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="group">Группа</button>
+                <button class="filter-btn" data-filter="concerts">Концерты</button>
+                <button class="filter-btn" data-filter="covers">Обложки</button>
+            </div>
+        </div>
+        
+        <!-- ГАЛЕРЕЯ С ИСПОЛЬЗОВАНИЕМ CSS GRID -->
+        <div class="gallery-grid" id="image-gallery">
+            <!-- Карточка 1 - Группа -->
+            <article class="image-card" data-category="group">
+                <div class="card-image">
+                    <img src="images/1.webp" 
+                         alt="Фото группы"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="1">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Фото группы</h3>
+                    <div class="image-tags">
+                        <span class="tag">Группа</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 2 - Концерты -->
+            <article class="image-card" data-category="concerts">
+                <div class="card-image">
+                    <img src="images/2.jpeg" 
+                         alt="Концертное выступление"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Crush the World Tour</h3>
+                    <div class="image-tags">
+                        <span class="tag">Концерты</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 3 - Концерты -->
+            <article class="image-card" data-category="concerts">
+                <div class="card-image">
+                    <img src="images/3.jpg" 
+                         alt="Концерт под открытым небом"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="3">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">FirstOntario Centre</h3>
+                    <div class="image-tags">
+                        <span class="tag">Концерты</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 4 - Концерты -->
+            <article class="image-card" data-category="concerts">
+                <div class="card-image">
+                    <img src="images/4.jpg" 
+                         alt="Концерт в клубе"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="4">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Destroy all Enemies</h3>
+                    <div class="image-tags">
+                        <span class="tag">Концерты</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 5 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/5.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="5">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Peace Sells... But Who's Buying?</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 6 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/6.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="6">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">So Far, So Good... So What!</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 7 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/7.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="7">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Rust in Peace</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 8 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/8.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="8">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Countdown to Extinction</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 9 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/9.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="9">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Youthanasia</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 10 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/10.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="10">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Cryptic Writings</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 11 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/11.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="11">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">The World Needs a Hero</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 12 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/12.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="12">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">The System Has Failed</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 13 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/13.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="13">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Endgame</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 14 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/14.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="14">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">TH1RT3EN</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 15 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/15.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="15">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Super Collider</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 16 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/16.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="16">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Dystopia</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Карточка 17 - Обложки -->
+            <article class="image-card" data-category="covers">
+                <div class="card-image">
+                    <img src="images/17.webp" 
+                         alt="Обложка альбома"
+                         class="gallery-img"
+                         loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="17">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">The Sick, The Dying... And The Dead!</h3>
+                    <div class="image-tags">
+                        <span class="tag">Обложки</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+    <div class="footer-flex">
+        <div class="footer-col">
+            <h4>Megadeth Fan Site</h4>
+            <p>© Нестеров Игорь, 2026</p>
+        </div>
+        <div class="footer-col">
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <p>Email: moredotsnow300@gmail.com</p>
+            <p>Telegram: @MoreD0ts</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- ПОДКЛЮЧЕНИЕ JAVASCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
